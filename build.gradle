@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.0.13'
+}
+
+group = 'github.jcejkaHWC'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+// Modern Java configuration
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// JavaFX configuration
+javafx {
+    version = '21.0.8'
+    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.base' ]
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+// Modern test configuration
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+// Application configuration
+application {
+    mainClass = 'hangman.MainApp'
+}
+
+// Compile options
+tasks.named('compileJava') {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['--enable-preview'] // if using preview features
+}
+
+// Run task configuration
+tasks.named('run') {
+    jvmArgs = ['--enable-preview'] // if using preview features
+}
